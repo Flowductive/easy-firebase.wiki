@@ -20,7 +20,7 @@ func application(application: UIApplication, didFinishLaunchingWithOptions launc
   - If using the UIKit lifecycle on macOS:
 ```swift
 func applicationDidFinishLaunching(_ aNotification: Notification) {
-  NSAppleEventManager.shared().setEventHandler(self, andSelector: #selector(handleEvent(event:replyEvent:)), forEventClass: AEEventClass(kInternetEventClass), andEventID: AEEventID(kAEGetURL))
+  EasyFirebase.configure()
 }
 ```
   - If using any SwiftUI lifecycle:
