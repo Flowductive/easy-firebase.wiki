@@ -1,1 +1,1 @@
-Welcome to the easy-firebase wiki!
+Welcome to the EasyFirebase Wiki!
