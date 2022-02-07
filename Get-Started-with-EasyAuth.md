@@ -18,6 +18,21 @@ In this page, you'll learn about:
 1. TODO
 
 # Get Started
+
+## Setting Up Authentication in Firebase Console
+
+To get started, you'll need to set up Authentication in your [Firebase console](https://console.firebase.google.com). Find the **Authentication** tab and click the **Get Started** button.
+
+<img src="https://i.ibb.co/wW2xcP2/Screen-Shot-2022-02-06-at-4-42-30-PM.png" width=200 />
+
+Add the **Email** sign-in method.
+
+<img src="https://i.ibb.co/x39T7NR/Screen-Shot-2022-02-06-at-4-43-36-PM.png" width=450 />
+
+When you're finished, you should have the **Email** sign-in method enabled in your **Sign-in Providers** list.
+
+<img src="https://i.ibb.co/yX4BRyj/Screen-Shot-2022-02-06-at-4-44-49-PM.png" width=450 />
+
 ## Setting Up your User Class
 
 In your project structure, create a new file for your User class. Import `EasyFirebase`. Then, declare your class. Ensure that your user class extends the `EasyUser` open class.
@@ -88,3 +103,8 @@ To review, calling `EasyAuth.onUserUpdate(perform:)` will pass your user object 
 - The user signs in or out
 - The user creates a new account
 - The user's data changes in Firestore
+
+## Creating an Account
+
+Next up, we'll need to have the ability to create new user accounts.
+
