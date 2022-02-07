@@ -2,9 +2,11 @@ Thanks for choosing EasyFirebase! 🎉 Follow these steps to implement EasyFireb
 
 ## Create a Firebase Project
 
-If you haven't already, [create a Firebase project](https://console.firebase.google.com/) and follow the steps outlined on the Firebase website.
+If you haven't already, [create a Firebase project](https://console.firebase.google.com/) and follow the steps outlined on the Firebase website. You only need to follow Steps 1-2 (_Register App_ and _Download Config File_). Ignore the remaining steps.
 
 ⚠️ **Note:** Don't forget to add **GoogleService-Info.plist** to your project!
+
+<img src="https://i.ibb.co/Nr8yrdP/Screen-Shot-2022-02-06-at-4-32-14-PM.png" width="400"/>
 
 ## Add Package
 
