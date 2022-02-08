@@ -15,7 +15,13 @@ EasyAuth makes it fast and easy to:
 # What You'll Learn
 
 In this page, you'll learn about:
-1. TODO
+1. Setting up authentication in Firebase Console [→](https://github.com/Flowductive/easy-firebase/wiki/Get-Started-with-EasyAuth#setting-up-authentication-in-firebase-console)
+2. Setting up your user class [→](https://github.com/Flowductive/easy-firebase/wiki/Get-Started-with-EasyAuth#setting-up-your-user-class)
+3. Pre-defined user properties [→](https://github.com/Flowductive/easy-firebase/wiki/Get-Started-with-EasyAuth#pre-defined-user-properties)
+4. Adding custom user properties [→](https://github.com/Flowductive/easy-firebase/wiki/Get-Started-with-EasyAuth#adding-custom-user-properties)
+5. Listening to updates [→](https://github.com/Flowductive/easy-firebase/wiki/Get-Started-with-EasyAuth#listening-to-updates)
+6. Creating an account [→](https://github.com/Flowductive/easy-firebase/wiki/Get-Started-with-EasyAuth#creating-an-account)
+7. Signing in and out [→](https://github.com/Flowductive/easy-firebase/wiki/Get-Started-with-EasyAuth#signing-in-and-out)
 
 # Get Started
 
