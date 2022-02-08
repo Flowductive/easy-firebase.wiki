@@ -1,3 +1,7 @@
+<p align="center">
+<img src="https://i.ibb.co/B6nhVSf/Easy-Auth-640.png" width=500/>
+</p>
+
 # Overview
 
 Welcome to **EasyAuth**! 🎉
@@ -159,5 +163,7 @@ And that's it! You've activated and implemented Firebase Auth into your app to c
 # Next Steps
 
 🔑 Implement Sign In with Google (coming soon)
+
 🔑 Implement Sign In with Apple (coming soon)
+
 🔥 Use Firestore to Send and Receive Data (coming soon)
