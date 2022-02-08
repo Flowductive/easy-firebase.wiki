@@ -66,6 +66,11 @@ The `EasyUser` open class has several pre-defined properties. These properties s
 | ⭐️ | `id`                        | The user's unique id, obtained from `FirebaseAuth`'s generated user ID.                     | No        |
 |   | `dateCreated`               | The date upon which the user was created.                                                   | No        |
 
+<details>
+<summary>ℹ️ Quick Tip </summary>
+If the user is signed out, it may be in a Guest User state. You can check to see if your global user object is actually a guest by checking the guest user's default values. In particular, a Guest User will have an `id` of `"Guest"`, an email `guest@easy-firebase.com`, and a username `guest-user`.
+</details>
+
 ## Adding Custom User Properties
 
 Let's start by adding some custom properties to our `ExampleUser` class. In our example, we want to keep track of three things: the user's favorite food, their age, and whether they have a job.
@@ -106,5 +111,47 @@ To review, calling `EasyAuth.onUserUpdate(perform:)` will pass your user object 
 
 ## Creating an Account
 
-Next up, we'll need to have the ability to create new user accounts.
+Next up, we'll need to have the ability to create new user accounts. Create some text fields, then grab their inputs and store them in variables named `emailField` and `passwordField`. Then, pass their `String` values. The callback to the completion handler in `createAccount(email:password:completion:)` passes one value -- an `Error?`:
 
+```swift
+EasyAuth.createAccount(email: emailField, password: passwordField) { error in
+  if let error = error {
+    // Display your error to the user here
+  } else {
+    // No error, your account has been created, and you're signed in.
+  }
+}
+```
+
+If the error exists, display it. Otherwise, you're good to go-- Firebase Auth has created an account for you, and signed you in. The callback you created in `EasyAuth.onUserUpdate` should fire, and you should update your views to display the changed account status.
+
+⚠️ **Note:** This example did not have the user confirm their password, and check their password strength: it's up to you to implement those features!
+
+<details>
+<summary>ℹ️ Quick Tip</summary>
+We don't yet have support for phone number sign-ins, but we plan to add it in the future. If you have knowledge of EasyFirebase and FirebaseAuth, feel free to contribute with your own code in a pull request! :)
+</details>
+
+## Signing In and Out
+
+Naturally, you'll need to implement sign-in. It's just about the same as creating an account:
+
+```swift
+EasyAuth.signIn(email: emailField, password: passwordField) { error in
+  // ...
+}
+```
+
+Signing out is even easier:
+
+```swift
+EasyAuth.signOut()
+```
+
+And that's it! You've activated and implemented Firebase Auth into your app to create accounts, sign in, and sign out.
+
+# Next Steps
+
+🔑 Implement Sign In with Google (coming soon)
+🔑 Implement Sign In with Apple (coming soon)
+🔥 Use Firestore to Send and Receive Data (coming soon)
