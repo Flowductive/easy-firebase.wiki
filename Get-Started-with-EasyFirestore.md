@@ -2,7 +2,7 @@
 <img src="https://i.ibb.co/N1Rs1Wz/Social-Banner.png" width=500/>
 </p>
 
-🚧 **Warning!** This wiki is a work in progress.
+🚧 **Warning!** This wiki page is a work in progress.
 
 # Overview
 
