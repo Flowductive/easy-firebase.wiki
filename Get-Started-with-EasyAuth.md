@@ -56,44 +56,6 @@ class ExampleUser: EasyUser {
 }
 ```
 
-When adding your own user properties, EasyAuth needs to know which properties should be encoded. So, you'll need to implement `encode(to:)`, `init()`, and `init(from:)` within your custom user class, in addition to your `CodingKeys`:
-
-**ExampleUser.swift**
-```swift
-class ExampleUser: EasyUser {
-  
-  var favoriteFood: String = ""
-  var age: Int = -1
-  var hasJob: Bool = false
-  
-  // Implementation
-  
-  enum CodingKeys: String, CodingKey {
-    case favoriteFood, age, hasJob
-  }
-  
-  override func encode(to encoder: Encoder) throws {
-    try super.encode(to: encoder)
-    var container = encoder.container(keyedBy: CodingKeys.self)
-    try container.encode(favoriteFood, forKey: .favoriteFood)
-    try container.encode(age, forKey: .age)
-    try container.encode(hasJob, forKey: .hasJob)
-  }
-  
-  required init(from decoder: Decoder) throws {
-    try super.init(from: decoder)
-    let values = try decoder.container(keyedBy: CodingKeys.self)
-    favoriteFood = try values.decode(String.self, forKey: .favoriteFood)
-    age = try values.decode(Int.self, forKey: .age)
-    hasJob = try values.decode(Bool.self, forKey: .hasJob)
-  }
-  
-  required init() {
-    super.init()
-  }
-}
-```
-
 ## Pre-Defined User Properties
 
 The `EasyUser` open class has several pre-defined properties. These properties should save you time from having to implement your own sign-in system. In this article, we'll only focus on using a few of these properties (marked with a ⭐️).
@@ -135,6 +97,44 @@ Note that we define default values for each of these properties, except for the 
 
 ⚠️ **Note:** All custom properties introduced to your own user object must be of types that conform to [`Codable`](https://developer.apple.com/documentation/swift/codable). 
 
+When adding your own user properties, EasyAuth needs to know which properties should be encoded. So, you'll need to implement `encode(to:)`, `init()`, and `init(from:)` within your custom user class, in addition to your `CodingKeys`:
+
+**ExampleUser.swift**
+```swift
+class ExampleUser: EasyUser {
+  
+  var favoriteFood: String = ""
+  var age: Int = -1
+  var hasJob: Bool = false
+  
+  // Implementation
+  
+  enum CodingKeys: String, CodingKey {
+    case favoriteFood, age, hasJob
+  }
+  
+  override func encode(to encoder: Encoder) throws {
+    try super.encode(to: encoder)
+    var container = encoder.container(keyedBy: CodingKeys.self)
+    try container.encode(favoriteFood, forKey: .favoriteFood)
+    try container.encode(age, forKey: .age)
+    try container.encode(hasJob, forKey: .hasJob)
+  }
+  
+  required init(from decoder: Decoder) throws {
+    try super.init(from: decoder)
+    let values = try decoder.container(keyedBy: CodingKeys.self)
+    favoriteFood = try values.decode(String.self, forKey: .favoriteFood)
+    age = try values.decode(Int.self, forKey: .age)
+    hasJob = try values.decode(Bool.self, forKey: .hasJob)
+  }
+  
+  required init() {
+    super.init()
+  }
+}
+```
+
 ## Listening to Updates
 
 Now, let's handle user data updates. `EasyAuth` handles a lot of the grunt work with auth state and user object updates. Any time the auth state changes, or any time the user object updates in Firestore, a callback to `onUserUpdate` is called. This also applies to the user's first sign-in, or account creation.
@@ -142,7 +142,7 @@ Now, let's handle user data updates. `EasyAuth` handles a lot of the grunt work 
 So, you'll need to start listening for these updates when your app launches. Wherever your app first launches, run the following code:
 
 ```swift
-EasyAuth.onUserUpdate { user in
+EasyAuth.onUserUpdate(ofType: ExampleUser.self) { user in
   // Check to make sure the `user` object passed in the closure is the right type, and is not `nil`
   guard let user = user as? ExampleUser else { return }
   // Set your global `user` instance used across the app
