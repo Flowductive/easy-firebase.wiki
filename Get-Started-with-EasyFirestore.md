@@ -27,7 +27,14 @@ Benefits of EasyFirestore:
 # What You'll Learn
 
 In this page, you'll learn about:
-1. Topic [→](permalink)
+1. Setting up Firestore in Firebase Console [→](https://github.com/Flowductive/easy-firebase/wiki/Get-Started-with-EasyFirestore#setting-up-firestore-in-firebase-console)
+2. Create a Document Type [→](https://github.com/Flowductive/easy-firebase/wiki/Get-Started-with-EasyFirestore#create-a-document-type)
+3. Sending a Document to Firestore [→](https://github.com/Flowductive/easy-firebase/wiki/Get-Started-with-EasyFirestore#sending-a-document-to-firestore)
+4. Linking to an Array of Document IDs [→](https://github.com/Flowductive/easy-firebase/wiki/Get-Started-with-EasyFirestore#linking-to-an-array-of-document-ids)
+5. Retrieving Data from Firestore [→](https://github.com/Flowductive/easy-firebase/wiki/Get-Started-with-EasyFirestore#retrieving-data-from-firestore)
+6. Listening to Data Updates from Firestore [→](https://github.com/Flowductive/easy-firebase/wiki/Get-Started-with-EasyFirestore#listening-to-data-updates-from-firestore)
+7. TOPIC [→]()
+7. TOPIC [→]()
 
 # Get Started
 
