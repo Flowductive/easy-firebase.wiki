@@ -155,3 +155,143 @@ EasyFirestore has many helper structs, including Storage, Retrieval, Querying, U
 </details>
 
 ## Retrieving Data from Firestore
+
+You can use the `EasyFirestore.Retrieval` helper struct to fetch a document of a given type:
+
+```swift
+EasyFirestore.Retrieval.get(id: someDocumentID, ofType: ExampleDocument.self) { document in
+  // Check that the document exists...
+  guard let document = document else { return }
+  // Run code related to the document here.
+}
+```
+
+If you have a list of document IDs, you can fetch an array of documents of the same type:
+
+```swift
+EasyFirestore.Retrieval.get(ids: [docID1, docID2, docID3], ofType: ExampleDocument.self) { documents in
+  // If no documents are successfully retrieved, an empty array will be passed.
+  allDocs.append(documents)
+}
+```
+
+Returning to our car/dealership example, we can also retrieve an array of child documents based on the parent document's ID array field:
+
+```swift
+EasyFirestore.Retrieval.getChildren(from: \.cars, in: dealership, ofType: Dealership.self, onFetch: { documents in
+  // Passes all of the car objects with IDs given by dealership.cars
+})
+```
+
+## Listening to Data Updates from Firestore
+
+Just as you can retrieve a document from Firestore once, you can also update a document locally whenever the document updates in Firestore.
+
+```swift
+EasyFirestore.Listening.listen(to: myDocumentID, ofType: ExampleDocument.self, key: "listenerKeyName", onUpdate: { document in
+  // Check the document exists...
+  guard let document = document else { return }
+  // The updated document is safely available here.
+})
+```
+
+## Querying for Documents in Firestore
+
+You can match an array of documents of a given type:
+
+```swift
+EasyFirestore.Querying.where(\ExampleDocument.name, .equals, "John Appleseed", completion: { documents in
+  // The queried documents are passed here.
+})
+```
+
+There are various ways to match queries, called `Comparison`s:
+
+| Comparison        | Description                                                                                 |
+|-------------------|---------------------------------------------------------------------------------------------|
+| `.equals`         | The field value in Firestore **equals** the provided parameter                              |
+| `.notEquals`      | The field value in Firestore **does not equal** the provided parameter                      |
+| `.lessThan`       | The field value in Firestore is **less than** the provided parameter                        |
+| `.lessEqualTo`    | The field value in Firestore is **less than or equal to** the provided parameter            |
+| `.greaterThan`    | The field value in Firestore is **greater than** the provided parameter                     |
+| `.greaterEqualTo` | The field value in Firestore is **greater than or equal to** the provided parameter         |
+| `.contains`       | The field value array in Firestore **contains** the provided parameter                      |
+| `.containsAnyOf`  | The field value array in Firestore **contains any element of** the provided parameter array |
+| `.in`             | The field value in Firestore **is an element of** the provided parameter array              |
+| `.notIn`          | The field value in Firestore **is not an element of** the provided parameter array          |
+
+You can order and limit data, as well:
+
+```swift
+EasyFirestore.Querying.where(\.ExampleDocument.name, .in, ["Albert", "Ben", "Carey"], order: .ascending, limit: 8, completion: {
+  // A maximum of 8 documents, sorted in ascending order by the name field.
+})
+```
+
+When using the `order` parameter (`.ascending` or `.descending`), the documents are sorted by the provided field.
+
+Additionally, you can chain multiple queries:
+
+```swift
+EasyFirestore.Querying.where((\ExampleDocument.age, .greaterThan, 18), (\.name, .lessThan, "L"), completion: { document in
+  // ...
+})
+```
+
+When chaining, be sure to follow the [Firestore Querying Limitations](https://firebase.google.com/docs/firestore/query-data/queries?authuser=0#query_limitations).
+
+## The Document Cache
+
+Sometimes you'll repeatedly access documents, which can spike your read count. To avoid this, EasyFirestore automatically caches documents for future retrieval.
+
+Documents that are retrieved from Firestore are automatically cached. By default, documents fetched using `EasyFirestore.Retrieval.get(...)` rely on the cache to get previously fetched documents. To bypass this, and to always receive up-to-date documents, pass `false` to the `useCache` parameter:
+
+```swift
+EasyFirestore.Retrieval.get(id: myDocumentId, ofType: ExampleDocument.self, useCache: false, completion: { document in
+  // ...
+})
+```
+
+You can interact with the cache manual by using the `EasyFirestore.Cacheing` helper struct.
+
+```swift
+// Manually store the document in the cache
+EasyFirestore.Cacheing.register(myDocument)
+// Manually retrieve the document from the cache
+EasyFirestore.Cacheing.grab(myDocumentID, fromType: ExampleDocument.self)
+```
+
+It is possible to bypass cache usage entirely:
+
+```swift
+EasyFirebase.useCache = false
+```
+
+## Managing One-Document Storage with Singletons
+
+If you want to store data that is global to all users/devices, use a `Singleton`. Singletons are of type `Document`, but they have a few special properties. First, their `id` is simply a name used to define the singleton.
+
+```swift
+class ExampleSingleton: Singleton {
+  
+  // Required by the Singleton protocol
+  var id: SingletonName
+  var dateCreated: Date
+  
+  // Custom, one-time properties
+  var totalUsers: Int = 0
+  var totalCars: Int = 0
+}
+```
+
+To store the singleton properly, you **must** use the `EasyFirestore.Storage.set(_:)` method:
+
+```swift
+EasyFirestore.Storage.set(mySingleton)
+```
+
+Such a singleton will be stored in a collection called `"Singleton"` with a name based on the singleton's `id` value.
+
+# Next Steps
+
+🔑 [Get Started with EasyAuth](https://github.com/Flowductive/easy-firebase/wiki/Get-Started-with-EasyAuth)
