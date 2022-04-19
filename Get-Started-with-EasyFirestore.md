@@ -2,8 +2,6 @@
 <img src="https://i.ibb.co/N1Rs1Wz/Social-Banner.png" width=500/>
 </p>
 
-🚧 **Warning!** This wiki page is a work in progress.
-
 # Overview
 
 Welcome to **EasyFirestore**! 🎉
@@ -33,8 +31,9 @@ In this page, you'll learn about:
 4. Linking to an Array of Document IDs [→](https://github.com/Flowductive/easy-firebase/wiki/Get-Started-with-EasyFirestore#linking-to-an-array-of-document-ids)
 5. Retrieving Data from Firestore [→](https://github.com/Flowductive/easy-firebase/wiki/Get-Started-with-EasyFirestore#retrieving-data-from-firestore)
 6. Listening to Data Updates from Firestore [→](https://github.com/Flowductive/easy-firebase/wiki/Get-Started-with-EasyFirestore#listening-to-data-updates-from-firestore)
-7. TOPIC [→]()
-7. TOPIC [→]()
+7. Querying for Documents in Firestore [→](https://github.com/Flowductive/easy-firebase/wiki/Get-Started-with-EasyFirestore#querying-for-documents-in-firestore)
+8. The Document Cache [→](https://github.com/Flowductive/easy-firebase/wiki/Get-Started-with-EasyFirestore#the-document-cache)
+9. Managing One-Document Storage with Singletons [→](https://github.com/Flowductive/easy-firebase/wiki/Get-Started-with-EasyFirestore#managing-one-document-storage-with-singletons)
 
 # Get Started
 
