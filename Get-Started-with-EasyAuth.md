@@ -78,7 +78,7 @@ The `EasyUser` open class has several pre-defined properties. These properties s
 
 <details>
 <summary>ℹ️ Quick Tip </summary>
-If the user is signed out, it may be in a Guest User state. You can check to see if your global user object is actually a guest by checking the guest user's default values. In particular, a Guest User will have an `id` of `"Guest"`, an email `guest@easy-firebase.com`, and a username `guest-user`.
+If the user is signed out, it may be in a Guest User state. You can check to see if your global user object is actually a guest by checking the guest user's default values. In particular, a Guest User will have an <code>id</code> of <code>"Guest"</code>, an email <code>guest@easy-firebase.com</code>, and a username <code>guest-user</code>.
 </details>
 
 ## Adding Custom User Properties
