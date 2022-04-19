@@ -204,4 +204,4 @@ And that's it! You've activated and implemented Firebase Auth into your app to c
 
 🔑 Implement Sign In with Apple (coming soon)
 
-🔥 Use Firestore to Send and Receive Data (coming soon)
+🔥 Get Started with EasyFirestore (coming soon)
