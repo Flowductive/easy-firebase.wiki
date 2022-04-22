@@ -1,6 +1,6 @@
 Welcome to the EasyFirebase Wiki!
 
-Articles to Read:
+Highly recommended articles to read:
 
 - ✅ [Installation](https://github.com/Flowductive/easy-firebase/wiki/Installation)
 - 🔑 [Get Started with EasyAuth](https://github.com/Flowductive/easy-firebase/wiki/Get-Started-with-EasyAuth)
