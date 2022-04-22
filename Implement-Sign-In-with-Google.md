@@ -7,7 +7,7 @@ Thanks for choosing EasyFirebase! 🎉 Follow these steps to implement Google Si
 
 # Set Up Your Project
 
-Go to your Google Cloud Console, and navigate to **APIs & Services**. Click the **Credentials** tab, then click **Create Credential**. In the drop-down, choose **OAuth Client ID**.
+Go to your [Google Cloud Console](https://console.cloud.google.com/), and navigate to **APIs & Services**. Click the **Credentials** tab, then click **Create Credential**. In the drop-down, choose **OAuth Client ID**.
 
 <img src="https://i.ibb.co/THhmFmW/Screen-Shot-2022-04-22-at-6-26-43-AM.png" width="800" />
 
@@ -31,4 +31,14 @@ In the **Application Type** drop-down, choose **Desktop**. Next, fill in the **N
 
 You'll then get an important pop-up. ⚠️ **Click Download plist.** This contains your Client ID and Client Secret, which you'll use to sign in with Google.
 
-<img src="https://i.ibb.co/4MPvVWm/Screen-Shot-2022-04-22-at-6-39-55-AM.png" width="800" />
+<img src="https://i.ibb.co/4MPvVWm/Screen-Shot-2022-04-22-at-6-39-55-AM.png" width="500" />
+
+## Add Google Sign-In to Firebase Auth
+
+Go to your [Firebase Console](https://console.firebase.google.com/). Select the **Authentication** tab, then **Sign-in Method**. Click **Add new provider**, then choose **Google**.
+
+<img src="https://i.ibb.co/xXY2ZpL/Screen-Shot-2022-04-22-at-3-51-10-PM.png" width="800" />
+
+Toggle the **Enable** switch, then fill out the appropriate fields. Finally, click **Save**.
+
+<img src="https://i.ibb.co/w6Zqfft/Screen-Shot-2022-04-22-at-3-54-10-PM.png" width="800" />
