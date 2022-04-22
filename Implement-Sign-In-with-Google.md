@@ -42,3 +42,41 @@ Go to your [Firebase Console](https://console.firebase.google.com/). Select the 
 Toggle the **Enable** switch, then fill out the appropriate fields. Finally, click **Save**.
 
 <img src="https://i.ibb.co/w6Zqfft/Screen-Shot-2022-04-22-at-3-54-10-PM.png" width="800" />
+
+## Implement Google Sign-In in Your Project
+
+### iOS
+
+Copy your Client ID that you saved from earlier. Remove `.apps.googleusercontent.com` from the end:
+
+```
+Before: xxxxxxxxxxxx-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.apps.googleusercontent.com
+After:  xxxxxxxxxxxx-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+```
+
+In your view, create a Google Sign-In button, that, when pressed, executes the following:
+
+```swift
+EasyAuth.signInWithGoogle(clientID: "xxxxxxxxxxxx-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx") { error in
+  // If error is not-nil, an issue occurred.
+}
+```
+
+### macOS
+
+Copy your Client ID and Secret that you saved from earlier. Remove `.apps.googleusercontent.com` from the end of the Client ID:
+
+```
+Client ID Before: xxxxxxxxxxxx-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.apps.googleusercontent.com
+Client ID After:  xxxxxxxxxxxx-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Client Secret: GOCSPX-xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+```
+
+In your view, create a Google Sign-In button, that, when pressed, executes the following:
+
+```swift
+EasyAuth.signInWithGoogle(clientID: "xxxxxxxxxxxx-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                          secret: "GOCSPX-xxxxxxxxxxxxxxxxxxxxxxxxxxxx") { error in
+  // If error is not-nil, an issue occurred.
+}
+```
