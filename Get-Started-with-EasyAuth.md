@@ -207,8 +207,8 @@ And that's it! You've activated and implemented Firebase Auth into your app to c
 
 # Next Steps
 
-🔑 Implement Sign In with Google (coming soon)
+🔑 [Implement Sign In with Google](https://github.com/Flowductive/easy-firebase/wiki/Implement-Sign-In-with-Google)
 
-🔑 Implement Sign In with Apple (coming soon)
+🔑 [Implement Sign In with Apple](https://github.com/Flowductive/easy-firebase/wiki/Implement-Sign-in-With-Apple)
 
 🔥 [Get Started with EasyFirestore](https://github.com/Flowductive/easy-firebase/wiki/Get-Started-with-EasyFirestore)
