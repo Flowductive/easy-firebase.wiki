@@ -18,9 +18,7 @@ EasyAuth makes it fast and easy to:
 
 # Example Project
 
-<p align="center">
-This tutorial uses code that is demonstrated in the 📕 [Example Project](https://github.com/Flowductive/easy-firebase/wiki/Using-the-Example-Project).
-</p>
+> This tutorial uses code that is demonstrated in the 📕 [Example Project](https://github.com/Flowductive/easy-firebase/wiki/Using-the-Example-Project).
 
 # What You'll Learn
 
