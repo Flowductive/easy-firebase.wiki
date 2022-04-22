@@ -34,8 +34,11 @@ This page helps you understand how EasyFirestore works. The local `ExampleDocume
 
 For more details on what each of the buttons do, be sure to browse through the code. Relevant files to check out:
 
-- [AuthView.swift](https://github.com/Flowductive/easy-firebase/blob/main/Examples/EasyFirebaseExample_iOS/AuthView.swift)
-- [FirestoreView.swift](https://github.com/Flowductive/easy-firebase/blob/main/Examples/EasyFirebaseExample_iOS/FirestoreView.swift)
-- [ExampleUser.swift](https://github.com/Flowductive/easy-firebase/blob/main/Examples/EasyFirebaseExample_iOS/ExampleUser.swift)
-- [ExampleDocument.swift](https://github.com/Flowductive/easy-firebase/blob/main/Examples/EasyFirebaseExample_iOS/ExampleDocument.swift)
-- [Global.swift](https://github.com/Flowductive/easy-firebase/blob/main/Examples/EasyFirebaseExample_iOS/Global.swift)
+- [AuthView.swift](https://github.com/Flowductive/easy-firebase/blob/main/Examples/EasyFirebaseExample_iOS/AuthView.swift) 🔑
+- [FirestoreView.swift](https://github.com/Flowductive/easy-firebase/blob/main/Examples/EasyFirebaseExample_iOS/FirestoreView.swift) 🔥
+- [ExampleUser.swift](https://github.com/Flowductive/easy-firebase/blob/main/Examples/EasyFirebaseExample_iOS/ExampleUser.swift) 🔑
+- [ExampleDocument.swift](https://github.com/Flowductive/easy-firebase/blob/main/Examples/EasyFirebaseExample_iOS/ExampleDocument.swift) 🔥 
+- [Global.swift](https://github.com/Flowductive/easy-firebase/blob/main/Examples/EasyFirebaseExample_iOS/Global.swift) 🔑🔥
+
+> 🔑 = EasyAuth example
+> 🔥 = EasyFirestore example
