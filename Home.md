@@ -9,3 +9,7 @@ Articles to Read:
 EasyFirebase also includes an example project to see the package in action.
 
 - 📕 [Using the Example Project](https://github.com/Flowductive/easy-firebase/wiki/Using-the-Example-Project)
+
+Learn more about Flowductive, a productivity app that is built using EasyFirebase:
+
+- 🔗 [Flowductive Website](https://www.flowductive.com)
