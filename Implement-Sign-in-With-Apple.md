@@ -13,7 +13,7 @@ Thanks for choosing EasyFirebase! 🎉 Follow these steps to implement Apple Sig
 
 Enable Sign In with Apple for your app on the [Certificates, Identifiers & Profiles](https://developer.apple.com/account/resources) page of Apple's developer site.
 
-If you use any of Firebase Authentication's features that send emails to users, including email link sign-in, email address verification, account change revocation, and others, [configure the Apple private email relay service](https://help.apple.com/developer-account/#/devf822fb8fc) and register noreply@YOUR_FIREBASE_PROJECT_ID.firebaseapp.com (or your customized email template domain) so Apple can relay emails sent by Firebase Authentication to anonymized Apple email addresses.
+If you use any of Firebase Authentication's features that send emails to users, including email link sign-in, email address verification, account change revocation, and others, [configure the Apple private email relay service](https://help.apple.com/developer-account/#/devf822fb8fc) and register `noreply@YOUR_FIREBASE_PROJECT_ID.firebaseapp.com` (or your customized email template domain) so Apple can relay emails sent by Firebase Authentication to anonymized Apple email addresses.
 
 ## Add Apple Sign-In to Firebase Auth
 
