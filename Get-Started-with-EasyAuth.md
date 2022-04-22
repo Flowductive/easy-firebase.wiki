@@ -16,6 +16,12 @@ EasyAuth makes it fast and easy to:
 
 - [x] [Installation](https://github.com/Flowductive/easy-firebase/wiki/Installation)
 
+# Example Project
+
+<p align="center">
+This tutorial uses code that is demonstrated in the 📕 [Example Project](https://github.com/Flowductive/easy-firebase/wiki/Using-the-Example-Project).
+</p>
+
 # What You'll Learn
 
 In this page, you'll learn about:
@@ -106,6 +112,7 @@ class ExampleUser: EasyUser {
   var favoriteFood: String = ""
   var age: Int = -1
   var hasJob: Bool = false
+  // (add more here!)
   
   // Implementation
   
@@ -116,6 +123,7 @@ class ExampleUser: EasyUser {
   override func encode(to encoder: Encoder) throws {
     try super.encode(to: encoder)
     var container = encoder.container(keyedBy: CodingKeys.self)
+    // do for each property!
     try container.encode(favoriteFood, forKey: .favoriteFood)
     try container.encode(age, forKey: .age)
     try container.encode(hasJob, forKey: .hasJob)
@@ -124,6 +132,7 @@ class ExampleUser: EasyUser {
   required init(from decoder: Decoder) throws {
     try super.init(from: decoder)
     let values = try decoder.container(keyedBy: CodingKeys.self)
+    // do for each property!
     favoriteFood = try values.decode(String.self, forKey: .favoriteFood)
     age = try values.decode(Int.self, forKey: .age)
     hasJob = try values.decode(Bool.self, forKey: .hasJob)
@@ -204,4 +213,4 @@ And that's it! You've activated and implemented Firebase Auth into your app to c
 
 🔑 Implement Sign In with Apple (coming soon)
 
-🔥 Get Started with EasyFirestore (coming soon)
+🔥 [Get Started with EasyFirestore](https://github.com/Flowductive/easy-firebase/wiki/Get-Started-with-EasyFirestore)
