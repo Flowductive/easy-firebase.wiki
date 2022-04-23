@@ -33,7 +33,7 @@ Open your **Project**, then navigate to **Signing + Capabilities**. Choose your 
 
 ⚠️ You'll need to call `signInWithApple()` from an Apple-provided **Sign In with Apple** button. For more information on how to add this into your iOS/macOS project, see [this developer article](https://developer.apple.com/documentation/authenticationservices/implementing_user_authentication_with_sign_in_with_apple).
 
-You can then sign in with apple easily using `EasyAuth`'s static method:
+You can then sign in with Apple easily using `EasyAuth`'s static method:
 
 ```swift
 EasyAuth.signInWithApple()
